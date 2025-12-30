@@ -1,44 +1,39 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 
-class Animal
+class Person
 {
-    public string name;
-    public int age;
-
-    public void speak()
-    {
-        Console.WriteLine($"Name: {name}, Age: {age}");
-    }
-}
-
-class Dog : Animal
-{
-    public string breed;
-}
-
-class Cat : Animal
-{
-    public void meow()
-    {
-        Console.WriteLine("Meow!");
-    }
+    public string Name { get; set; }
+    public int Age { get; set; }
+    public string City { get; set; }
 }
 
 class Program
 {
     static void Main()
-    {
-        Dog dog = new Dog();
-        dog.name = "Buddy";
-        dog.age = 3;
-        dog.breed = "Golden Retriever";
+    {        List<Person> people = new List<Person>()
+        {
+            new Person { Name = "Afrah", Age = 26, City = "Kochi" },
+            new Person { Name = "Rifa", Age = 30, City = "Kochi" },
+            new Person { Name = "Anu", Age = 22, City = "Trivandrum" },
+            new Person { Name = "fathima", Age = 35, City = "Kochi" },
+            new Person { Name = "Meera", Age = 24, City = "Calicut" }
+        };
 
-        Cat cat = new Cat();
-        cat.name = "Whiskers";
-        cat.age = 2;
+        var result = people
+            .Where(p => p.Age > 25 && p.City == "Kochi")
+            .Select(p => new
+            {
+                p.Name,
+                p.Age
+            });
 
-        dog.speak();
-        cat.speak();
-        cat.meow();
+        Console.WriteLine("People above 25 years old living in Kochi:\n");
+
+        foreach (var person in result)
+        {
+            Console.WriteLine($"Name: {person.Name}, Age: {person.Age}");
+        }
     }
 }
